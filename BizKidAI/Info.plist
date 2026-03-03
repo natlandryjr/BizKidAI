@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Transport Security — allow bizkid.ai over HTTPS -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<key>NSExceptionDomains</key>
+		<dict>
+			<key>bizkid.ai</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<false/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
+			<key>manus.space</key>
+			<dict>
+				<key>NSExceptionAllowsInsecureHTTPLoads</key>
+				<false/>
+				<key>NSIncludesSubdomains</key>
+				<true/>
+			</dict>
+		</dict>
+	</dict>
+
+	<!-- Camera — for profile photo upload -->
+	<key>NSCameraUsageDescription</key>
+	<string>BizKid.ai uses your camera to upload a profile photo or business logo.</string>
+
+	<!-- Photo Library — for uploading images -->
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>BizKid.ai uses your photo library to upload a profile photo or business logo.</string>
+
+	<!-- Face ID — for biometric authentication (future) -->
+	<key>NSFaceIDUsageDescription</key>
+	<string>BizKid.ai uses Face ID to securely sign you in.</string>
+
+	<!-- URL Scheme for deep linking: bizkid:// -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>ai.bizkid.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>bizkid</string>
+			</array>
+		</dict>
+	</array>
+
+	<!-- Associated Domains for Universal Links (bizkid.ai/s/* deep links) -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:bizkid.ai</string>
+	</array>
+
+	<!-- Required background modes -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+
+	<!-- Supported interface orientations -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+
+	<!-- Status bar style -->
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+
+	<!-- Launch screen -->
+	<key>UILaunchScreen</key>
+	<dict/>
+</dict>
+</plist>
